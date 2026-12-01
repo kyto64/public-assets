@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>youtublur popup redesign mock (agreed design reference)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #888; font-family: "Segoe UI", "Yu Gothic UI", system-ui, sans-serif; padding: 24px; }
+  .wrap { display: flex; gap: 24px; align-items: flex-start; }
+  .popup { width: 296px; border-radius: 14px; overflow: hidden; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .dark { background: #161513; color: #f3efe9; }
+  .light { background: #ffffff; color: #17150f; }
+  .header { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; }
+  .logo { width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; display: grid; place-items: center;
+          background: radial-gradient(120% 120% at 30% 30%, #ffb25e, #ff7a59 45%, #c86bff 100%); }
+  .brand-name { font-size: 14px; font-weight: 700; display: block; line-height: 1.1; }
+  .tagline { font-size: 11px; display: block; margin-top: 2px; }
+  .dark .tagline { color: #a49e93; } .light .tagline { color: #6f6a5e; }
+  .divider { height: 1px; margin: 0 16px; }
+  .dark .divider { background: rgba(255,255,255,.07); } .light .divider { background: rgba(0,0,0,.07); }
+  .rows { padding: 8px 10px 4px; display: flex; flex-direction: column; gap: 2px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; }
+  .row .txt b { display: block; font-size: 13px; }
+  .row .txt span { font-size: 11.5px; }
+  .dark .row .txt span { color: #a49e93; } .light .row .txt span { color: #6f6a5e; }
+  .row.sel-dark { background: linear-gradient(120deg, rgba(255,150,80,.20), rgba(200,107,255,.14)); }
+  .row.sel-light { background: linear-gradient(120deg, rgba(255,150,80,.16), rgba(200,107,255,.10)); }
+  .radio { margin-left: auto; width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; }
+  .radio.on { background: linear-gradient(135deg, #ffb25e, #ff6a5e); box-shadow: inset 0 0 0 3px rgba(0,0,0,.18); }
+  .dark .radio.off { border: 2px solid #4a463f; } .light .radio.off { border: 2px solid #cfccc2; }
+  .mic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+  .dark .mic { background: rgba(255,255,255,.05); } .light .mic { background: rgba(0,0,0,.04); }
+  .sec { padding: 10px 16px 2px; display: flex; justify-content: space-between; font-size: 12.5px; }
+  .slider { margin: 8px 16px 4px; height: 4px; border-radius: 2px; position: relative;
+            background: linear-gradient(90deg, #ffb25e, #ff6a5e 62%, rgba(128,120,110,.35) 62%); }
+  .knob { position: absolute; left: 62%; top: 50%; transform: translate(-50%,-50%); width: 14px; height: 14px; border-radius: 50%;
+          background: #ff7a59; border: 2px solid #fff2e6; }
+  .preview { margin: 12px 16px 4px; height: 86px; border-radius: 10px; position: relative; overflow: hidden; background: #0a0a0c; }
+  .preview .glow { position: absolute; inset: 0; filter: blur(14px); opacity: .9;
+          background: radial-gradient(60% 90% at 50% 45%, #ffb25e, #ff5e62 55%, #7a5cff 100%); }
+  .preview .screen { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+          width: 118px; height: 56px; border-radius: 4px; background: #101014; display: grid; place-items: center;
+          box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+  .reload { margin: 12px 16px; padding: 9px 0; text-align: center; border-radius: 999px; font-weight: 600; font-size: 12.5px; }
+  .dark .reload { background: rgba(255,255,255,.07); } .light .reload { background: rgba(0,0,0,.05); }
+  .shortcuts { margin: 0 16px 14px; padding: 10px 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+  .dark .shortcuts { background: rgba(255,255,255,.04); } .light .shortcuts { background: rgba(0,0,0,.03); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="popup dark">
+    <div class="header">
+      <div class="logo"><svg width="13" height="13" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M10.2 9.2v5.6L15 12z" fill="#fff"/></svg></div>
+      <div><span class="brand-name">youtublur</span><span class="tagline">YouTube, but make it cozy</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="rows">
+      <div class="row sel-dark">
+        <div class="mic"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="7" cy="7" r="1.6" fill="#ffb25e"/><circle cx="12" cy="7" r="1.6" fill="#ffb25e" opacity=".7"/><circle cx="17" cy="7" r="1.6" fill="#ffb25e" opacity=".45"/><circle cx="7" cy="12" r="1.6" fill="#ffb25e" opacity=".7"/><circle cx="12" cy="12" r="1.6" fill="#ffb25e" opacity=".45"/><circle cx="17" cy="12" r="1.6" fill="#ffb25e" opacity=".25"/><circle cx="7" cy="17" r="1.6" fill="#ffb25e" opacity=".45"/><circle cx="12" cy="17" r="1.6" fill="#ffb25e" opacity=".25"/><circle cx="17" cy="17" r="1.6" fill="#ffb25e" opacity=".15"/></svg></div>
+        <div class="txt"><b>Blur</b><span>Soft blur that follows the video</span></div>
+        <div class="radio on"></div>
+      </div>
+      <div class="row">
+        <div class="mic"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="#8f897c"/></svg></div>
+        <div class="txt"><b>Solid</b><span>Fill with a color you choose</span></div>
+        <div class="radio off"></div>
+      </div>
+    </div>
+    <div class="sec"><span>Blur strength</span><span>36 px</span></div>
+    <div class="slider"><div class="knob"></div></div>
+    <div class="preview"><div class="glow"></div><div class="screen"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5.5v13L19 12z" fill="#fff"/></svg></div></div>
+    <div class="reload">&#8635;&nbsp; Reload</div>
+    <div class="shortcuts"><span>Shortcuts</span><span>&rsaquo;</span></div>
+  </div>
+  <div class="popup light">
+    <div class="header">
+      <div class="logo"><svg width="13" height="13" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M10.2 9.2v5.6L15 12z" fill="#fff"/></svg></div>
+      <div><span class="brand-name">youtublur</span><span class="tagline">YouTube, but make it cozy</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="rows">
+      <div class="row sel-light">
+        <div class="mic"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="7" cy="7" r="1.6" fill="#e86a3c"/><circle cx="12" cy="7" r="1.6" fill="#e86a3c" opacity=".7"/><circle cx="17" cy="7" r="1.6" fill="#e86a3c" opacity=".45"/><circle cx="7" cy="12" r="1.6" fill="#e86a3c" opacity=".7"/><circle cx="12" cy="12" r="1.6" fill="#e86a3c" opacity=".45"/><circle cx="17" cy="12" r="1.6" fill="#e86a3c" opacity=".25"/><circle cx="7" cy="17" r="1.6" fill="#e86a3c" opacity=".45"/><circle cx="12" cy="17" r="1.6" fill="#e86a3c" opacity=".25"/><circle cx="17" cy="17" r="1.6" fill="#e86a3c" opacity=".15"/></svg></div>
+        <div class="txt"><b>Blur</b><span>Soft blur that follows the video</span></div>
+        <div class="radio on"></div>
+      </div>
+      <div class="row">
+        <div class="mic"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="#8f897c"/></svg></div>
+        <div class="txt"><b>Solid</b><span>Fill with a color you choose</span></div>
+        <div class="radio off"></div>
+      </div>
+    </div>
+    <div class="sec"><span>Blur strength</span><span>36 px</span></div>
+    <div class="slider"><div class="knob"></div></div>
+    <div class="preview"><div class="glow"></div><div class="screen"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5.5v13L19 12z" fill="#fff"/></svg></div></div>
+    <div class="reload">&#8635;&nbsp; Reload</div>
+    <div class="shortcuts"><span>Shortcuts</span><span>&rsaquo;</span></div>
+  </div>
+</div>
+</body>
+</html>

@@ -71,6 +71,23 @@
   .capture::after{content:""; position:absolute; inset:-40%; background:radial-gradient(circle at 30% 40%, rgba(255,178,94,.14), transparent 55%), radial-gradient(circle at 75% 70%, rgba(200,107,255,.12), transparent 55%); animation:drift 9s ease-in-out infinite alternate; pointer-events:none;}
   @keyframes drift{from{transform:translate(-2%,-1%) scale(1);} to{transform:translate(2%,2%) scale(1.06);}}
   @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} .reveal{opacity:1; transform:none;} }
+
+  /* try demo */
+  .demo{margin-top:38px; text-align:left;}
+  .demo-frame{position:relative; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#000; user-select:none; touch-action:none; cursor:ew-resize;}
+  .demo-frame img{display:block; width:100%; pointer-events:none;}
+  .demo-before{position:absolute; inset:0;}
+  .demo-before .mask{position:absolute; top:0; bottom:0; width:12.8%; background:#000; z-index:2;}
+  .demo-before .mask.l{left:0;} .demo-before .mask.r{right:0;}
+  .demo-before img{position:absolute; inset:0; height:100%; object-fit:cover;}
+  .demo-handle{position:absolute; top:0; bottom:0; width:2px; background:#fff; box-shadow:0 0 12px rgba(0,0,0,.6); transform:translateX(-1px); z-index:3;}
+  .demo-handle::after{content:"‹ ›"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#fff; color:#111; font-size:13px; font-weight:700; padding:5px 9px; border-radius:999px; white-space:nowrap;}
+  .demo-tag{position:absolute; top:10px; font-size:11px; font-weight:700; letter-spacing:.08em; padding:4px 9px; border-radius:6px; background:rgba(0,0,0,.55); color:#fff; z-index:3;}
+  .demo-tag.off{left:10px;} .demo-tag.on{right:10px;}
+  .demo-modes{display:flex; gap:8px; justify-content:center; margin-top:14px;}
+  .demo-modes button{font:inherit; font-size:13.5px; padding:8px 18px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer;}
+  .demo-modes button.active{background:linear-gradient(120deg, var(--amber), var(--rose)); color:#fff; border:none; font-weight:600;}
+  .demo-note{text-align:center; color:var(--muted); font-size:12.5px; margin-top:10px;}
 </style>
 </head>
 <body>
@@ -90,6 +107,23 @@
       <a class="btn" href="https://chromewebstore.google.com/detail/youtublur/npkiobfoclnkmobjhgadnjepceofjenj">Add to Chrome — it's free</a>
     </div>
     <div class="capture"><div class="t">実物キャプチャ: ヒーロー</div><div class="d">実際の YouTube シアターモードで、余白にブラーが効いている画面（ゲストモードで撮影）</div></div>
+    <div class="demo">
+      <div class="demo-frame" id="demoFrame">
+        <img id="demoAfter" src="https://raw.githubusercontent.com/kyto64/public-assets/main/youtublur/lp-captures/hero-blur.png" alt="YouTube theater mode with youtublur applied">
+        <div class="demo-before" id="demoBefore">
+          <img src="https://raw.githubusercontent.com/kyto64/public-assets/main/youtublur/lp-captures/hero-blur.png" alt="">
+          <div class="mask l"></div><div class="mask r"></div>
+        </div>
+        <span class="demo-tag off">OFF</span><span class="demo-tag on">youtublur</span>
+        <div class="demo-handle" id="demoHandle"></div>
+      </div>
+      <div class="demo-modes">
+        <button type="button" data-mode="blur" class="active">Blur</button>
+        <button type="button" data-mode="solid">Solid color</button>
+      </div>
+      <p class="demo-note">Try it: drag the handle. Simulated with real captures — no extension needed.</p>
+    </div>
+
     <div class="stats reveal">
       <div class="stat"><div class="num">Under 100 KB</div><div class="lbl">total extension size</div></div>
       <div class="stat"><div class="num">0</div><div class="lbl">data sent, ever</div></div>
@@ -149,6 +183,31 @@
 <script>
   const io = new IntersectionObserver((es)=>{ for (const e of es){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } } }, {threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<script>
+  const frame = document.getElementById('demoFrame');
+  const before = document.getElementById('demoBefore');
+  const handle = document.getElementById('demoHandle');
+  const afterImg = document.getElementById('demoAfter');
+  const SRC = { blur: 'https://raw.githubusercontent.com/kyto64/public-assets/main/youtublur/lp-captures/hero-blur.png', solid: 'https://raw.githubusercontent.com/kyto64/public-assets/main/youtublur/lp-captures/solid-color.png' };
+  function setSplit(clientX){
+    const r = frame.getBoundingClientRect();
+    let p = (clientX - r.left) / r.width; p = Math.max(0.02, Math.min(0.98, p));
+    before.style.clipPath = 'inset(0 ' + ((1 - p) * 100) + '% 0 0)';
+    handle.style.left = (p * 100) + '%';
+  }
+  function initSplit(){ const r = frame.getBoundingClientRect(); setSplit(r.left + r.width * 0.5); }
+  window.addEventListener('load', initSplit); initSplit();
+  let dragging = false;
+  frame.addEventListener('pointerdown', e => { dragging = true; try{ frame.setPointerCapture(e.pointerId); }catch(_){} setSplit(e.clientX); });
+  frame.addEventListener('pointermove', e => { if (dragging) setSplit(e.clientX); });
+  frame.addEventListener('pointerup', () => dragging = false);
+  frame.addEventListener('pointercancel', () => dragging = false);
+  document.querySelectorAll('.demo-modes button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.demo-modes button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); afterImg.src = SRC[b.dataset.mode];
+  }));
 </script>
 </body>
 </html>

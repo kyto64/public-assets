@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>youtublur — survey mock</title>
+<style>
+  :root{
+    --bg:#121218; --bg2:#1a1b22;
+    --text:#f4f4f6; --muted:#acacb8; --on-accent:#16110a;
+    --amber:#ffb25e; --rose:#ff6a5e; --violet:#c86bff;
+    --grad:linear-gradient(90deg,var(--amber),var(--rose),var(--violet));
+    --glass:rgba(255,255,255,.045); --glass-strong:rgba(255,255,255,.075);
+    --glass-border:rgba(255,255,255,.10); --glass-border-hi:rgba(255,255,255,.18);
+    --glass-blur:blur(20px) saturate(150%);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:24px 16px; color:var(--text); line-height:1.6;
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);
+    position:relative; overflow-x:hidden;
+  }
+  .ambience{position:fixed; inset:0; overflow:hidden; pointer-events:none;}
+  .ambience i{position:absolute; border-radius:50%; filter:blur(70px); opacity:.45;}
+  .ambience .a{width:420px; height:420px; left:-120px; top:-140px; background:radial-gradient(circle at 35% 35%, rgba(255,178,94,.5), rgba(255,178,94,0) 65%);}
+  .ambience .b{width:460px; height:460px; right:-140px; bottom:-160px; background:radial-gradient(circle at 60% 40%, rgba(200,107,255,.32), rgba(255,106,94,0) 65%);}
+  main{
+    position:relative; width:100%; max-width:480px; padding:28px 24px;
+    background:var(--glass); -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border); border-radius:20px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 24px 60px rgba(0,0,0,.35);
+  }
+  form, section{display:flex; flex-direction:column; gap:16px;}
+  h1{font-size:20px; font-weight:700; letter-spacing:-.01em;}
+  .sub{font-size:14px; color:var(--muted);}
+  fieldset{border:none; display:flex; flex-direction:column; gap:4px;}
+  legend{font-size:15px; font-weight:600; margin-bottom:8px;}
+  fieldset label{
+    display:flex; align-items:center; gap:10px; padding:9px 10px;
+    border-radius:10px; font-size:14px; cursor:pointer;
+  }
+  fieldset label:hover{background:var(--glass-strong);}
+  input[type="radio"], input[type="checkbox"]{accent-color:var(--amber); width:16px; height:16px; flex:none;}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+  #detailField{display:flex; flex-direction:column; gap:16px;}
+  .hint{
+    background:var(--glass-strong); border:1px solid var(--glass-border);
+    border-left:4px solid var(--amber); border-radius:12px;
+    padding:14px 16px; font-size:14px; color:var(--muted);
+  }
+  .hint strong{color:var(--text); display:block; margin-bottom:4px;}
+  .hint a{color:var(--amber); font-weight:600;}
+  .chips{flex-direction:row; flex-wrap:wrap; gap:8px;}
+  .chips legend{width:100%; font-size:14px; font-weight:400; color:var(--muted);}
+  .chips label{border:1px solid var(--glass-border); border-radius:999px; padding:7px 13px; background:var(--glass);}
+  .chips label:has(input:checked){border-color:var(--amber); background:rgba(255,178,94,.12);}
+  .chips input{position:absolute; opacity:0; width:1px; height:1px;}
+  .chips label:has(input:focus-visible){outline:2px solid var(--amber); outline-offset:2px;}
+  .comment{display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--muted);}
+  textarea{
+    width:100%; padding:11px 12px; border-radius:12px; resize:vertical;
+    background:rgba(0,0,0,.25); border:1px solid var(--glass-border);
+    color:var(--text); font:inherit; font-size:14px;
+  }
+  textarea::placeholder{color:#7c7c88;}
+  textarea:focus{border-color:var(--amber); outline:none; box-shadow:0 0 0 2px rgba(255,178,94,.35);}
+  button[type="submit"]{
+    font:inherit; font-size:15px; font-weight:700; color:var(--on-accent);
+    background:var(--grad); border:none; border-radius:999px; padding:12px 22px; cursor:pointer;
+    box-shadow:0 8px 26px rgba(255,106,94,.35);
+  }
+  button[type="submit"]:hover{transform:translateY(-1px);}
+</style>
+</head>
+<body>
+<div class="ambience" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
+<main>
+  <form id="surveyForm" novalidate>
+    <h1>Thanks for trying youtublur</h1>
+    <p class="sub">Sorry to see you go. A quick answer helps us improve (about 1 minute).</p>
+    <fieldset>
+      <legend>Why did you uninstall it?</legend>
+      <label><input type="radio" name="reason" value="broken" checked><span>It didn't work</span></label>
+      <label><input type="radio" name="reason" value="slow"><span>Too heavy or slow</span></label>
+      <label><input type="radio" name="reason" value="look"><span>I don't like how it looks</span></label>
+      <label><input type="radio" name="reason" value="not_needed"><span>I don't need it anymore</span></label>
+      <label><input type="radio" name="reason" value="switched"><span>I switched to another extension</span></label>
+      <label><input type="radio" name="reason" value="other"><span>Other</span></label>
+    </fieldset>
+    <div id="detailField">
+      <div class="hint" role="note">
+        <strong>Still want to give it a try?</strong>
+        An older version may be the cause. Reinstalling from the <a href="https://chromewebstore.google.com/detail/youtublur/npkiobfoclnkmobjhgadnjepceofjenj">Chrome Web Store</a> gets you the latest version.
+      </div>
+      <fieldset class="chips">
+        <legend>What happened? (optional, tap all that apply)</legend>
+        <label><input type="checkbox" name="chip" value="margins_not_filled"><span>The margins aren't filled (no blur or solid color shows)</span></label>
+        <label><input type="checkbox" name="chip" value="black_screen"><span>The video turns black</span></label>
+        <label><input type="checkbox" name="chip" value="settings_not_saved"><span>Settings don't change or aren't saved</span></label>
+        <label><input type="checkbox" name="chip" value="layout_broken"><span>YouTube's layout breaks</span></label>
+      </fieldset>
+      <label class="comment">
+        <span>What went wrong? (optional, up to 1000 characters)</span>
+        <textarea rows="4" placeholder="When and where did it fail, and what happened? e.g. On a video page after switching to theater mode, the background stayed black."></textarea>
+      </label>
+    </div>
+    <button type="submit">Send</button>
+  </form>
+</main>
+</body>
+</html>
